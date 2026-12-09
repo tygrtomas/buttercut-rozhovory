@@ -6,6 +6,8 @@ Patří sem jen nastavení. Záběry, přepisy a knihovny sem nepatří a nikdy 
 
 ## Instalace na novém Macu (jednou)
 
+**Nejrychlejší:** celý text z `PROMPT_INSTALACE.md` vlož do Claude Code (v jakékoli složce). Claude projde kroky níže sám a zeptá se jen na přihlášení, disk a jméno.
+
 Potřebuješ Claude Code (aplikace Claude, záložka Code) a účet na GitHubu s přístupem k tomuto repu.
 
 1. **ButterCut:** stáhni ho do složky, kde budeš pracovat (např. `~/Desktop/ButterCut`):
