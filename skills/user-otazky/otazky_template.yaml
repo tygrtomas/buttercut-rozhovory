@@ -1,0 +1,34 @@
+# Mapa otázek — zdroj pravdy pro skill user-otazky.
+# Ulož jako libraries/<knihovna>/otazky.yaml a postav z ní sekvence:
+#   ruby skills/user-otazky/build_cuts.rb <knihovna>
+#
+# Časy: sekundy (6.1) nebo HH:MM:SS.ss. Stačí přibližně — build_cuts je
+# přichytí k celým slovům z přepisu a přidá 0,2 s před / 0,3 s za.
+# hodnoceni: keep (do střihu) | maybe (zvláštní sekvence „Možná“) | drop (jen v reportu)
+# duvod: krátce proč — uvidíš ho v report.md i jako popis klipu.
+# jistota: 0–1, jak moc si Třídič je jistý přiřazením k otázce.
+
+intro:
+  - source_file: "C4805.MP4"
+    in: 6.0
+    out: 9.5
+    hodnoceni: keep
+    duvod: "úvodní věta, čistě a plynule"
+    jistota: 0.9
+
+otazky:
+  - cislo: 1
+    tema: "Krátký název tématu"
+    text: "Plné znění otázky, jak zazněla (nebo jak ji zadal uživatel)."
+    segmenty:
+      - source_file: "C4805.MP4"
+        in: 10.0
+        out: 14.4
+        hodnoceni: keep
+        duvod: "celá odpověď v jednom záběru"
+        jistota: 0.8
+
+outro:
+  # „Have AI nice day“ — pokud ho nikdo neřekl do kamery, nech prázdné
+  # a outro se dodělá jako grafika.
+  []

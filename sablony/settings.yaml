@@ -1,0 +1,22 @@
+# ButterCut — nastavení pro projekty rozhovorů (šablona z rozhovory/).
+# instaluj.sh ji zkopíruje do libraries/settings.yaml, jen když tam žádné nastavení není.
+
+# fcpx, premiere nebo resolve
+editor: premiere
+
+# turbo: skoro tak přesný jako large-v3, ale rychlý. Funguje pro sk i cs.
+whisper_model: turbo
+
+# Kolik přepisů běží najednou. 2 při 16 GB RAM, 3 při 32 GB a víc.
+parallel_jobs: 2
+
+# Po exportu zkopírovat XML do export_location (prázdné = Plocha).
+save_to_location: true
+export_location:
+
+# Po exportu otevřít XML ve střižně.
+open_in_editor_after_export: true
+
+# Chybové hlášky ButterCutu: always / ask / never
+error_reporting: ask
+error_report_email:
