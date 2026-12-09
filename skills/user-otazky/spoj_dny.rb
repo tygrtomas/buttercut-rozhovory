@@ -13,7 +13,9 @@
 # --prepis přepíše začátek cesty k záběrům (když se záběry dne přestěhovaly
 # na jiný disk). Jde zadat víckrát.
 
-Encoding.default_external = Encoding::UTF_8 # shells without LANG read files as ASCII
+# Shells without LANG read files and arguments as ASCII.
+Encoding.default_external = Encoding::UTF_8
+ARGV.map! { |a| a.dup.force_encoding(Encoding::UTF_8) }
 require 'erb'
 require 'optparse'
 require 'uri'

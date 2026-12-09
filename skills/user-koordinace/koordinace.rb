@@ -10,10 +10,13 @@
 #   koordinace.rb cekej  <projekt> <já>                  čeká (na pozadí), až nějaká přijde
 #   koordinace.rb predej <projekt> <den> <složka střihu> pošle hotový střih do repa
 
-Encoding.default_external = Encoding::UTF_8 # shells without LANG read files as ASCII
+# Shells without LANG read files and arguments as ASCII.
+Encoding.default_external = Encoding::UTF_8
+ARGV.map! { |a| a.dup.force_encoding(Encoding::UTF_8) }
 require 'fileutils'
 require 'json'
 require 'open3'
+require 'time'
 require 'yaml'
 
 module Koordinace
@@ -32,7 +35,7 @@ module Koordinace
       m = c['body'].to_s.match(HEAD)
       next unless m && c['id'] > seen && m[1] != ja && [ja, 'vsichni'].include?(m[2])
 
-      { id: c['id'], od: m[1], cas: c['created_at'].to_s[0, 16].tr('T', ' '), text: c['body'].sub(HEAD, '') }
+      { id: c['id'], od: m[1], cas: Time.parse(c['created_at']).localtime.strftime('%Y-%m-%d %H:%M'), text: c['body'].sub(HEAD, '') }
     end
   end
 

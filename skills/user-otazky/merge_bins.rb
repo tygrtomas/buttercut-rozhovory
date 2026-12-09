@@ -11,7 +11,9 @@
 #
 # Left of "=" is the bin path; "/" nests bins and the last part names the
 # sequence. No "/" means the sequence lands at the top level. Order is kept.
-Encoding.default_external = Encoding::UTF_8 # shells without LANG read files as ASCII
+# Shells without LANG read files and arguments as ASCII.
+Encoding.default_external = Encoding::UTF_8
+ARGV.map! { |a| a.dup.force_encoding(Encoding::UTF_8) }
 require 'nokogiri'
 require 'optparse'
 

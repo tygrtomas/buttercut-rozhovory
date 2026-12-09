@@ -17,7 +17,7 @@ RSpec.describe Koordinace do
     got = Koordinace.pro_me(comments, 'den2', 1)
     expect(got.map { |m| [m[:id], m[:od], m[:text]] }).to eq([[2, 'koordinator', "START: otázky\nhotové"],
                                                              [5, 'koordinator', 'pro všechny']])
-    expect(got.first[:cas]).to eq('2026-12-10 08:15')
+    expect(got.first[:cas]).to eq(Time.utc(2026, 12, 10, 8, 15).localtime.strftime('%Y-%m-%d %H:%M'))
   end
 
   it 'hands over sequences and the storyboard only' do

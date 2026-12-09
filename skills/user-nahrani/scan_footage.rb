@@ -16,7 +16,9 @@
 # Exit: 0 = v pořádku (seznam zapsán), 2 = stejná jména bez --odkazy (seznam
 # nezapsán), 1 = chyba.
 
-Encoding.default_external = Encoding::UTF_8 # shells without LANG read files as ASCII
+# Shells without LANG read files and arguments as ASCII.
+Encoding.default_external = Encoding::UTF_8
+ARGV.map! { |a| a.dup.force_encoding(Encoding::UTF_8) }
 require 'find'
 require 'fileutils'
 require 'json'

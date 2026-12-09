@@ -8,7 +8,9 @@
 # Output: libraries/<lib>/cuts/otazky_<timestamp>/ with one cut YAML per
 # sequence, one XML per sequence, the merged <lib>_otazky.xml (bins), and
 # report.md (storyboard). Prints a JSON summary.
-Encoding.default_external = Encoding::UTF_8 # shells without LANG read files as ASCII
+# Shells without LANG read files and arguments as ASCII.
+Encoding.default_external = Encoding::UTF_8
+ARGV.map! { |a| a.dup.force_encoding(Encoding::UTF_8) }
 require 'json'
 require 'yaml'
 require 'optparse'
