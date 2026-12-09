@@ -29,7 +29,7 @@ Sdílí je všichni, kdo mají repo `rozhovory/`. Načítají se z `CLAUDE.local
 
 ## Kamera a záběry
 
-- Sony A7 IV (ILCE-7M4), **S-Log3 / S-Gamut3.Cine**, XAVC S-I 3840×2160 **50p**, 10bit 4:2:2, ~200 Mb/s (≈ 470 MB na 17 s), timecode 25 fps.
+- Sony A7 IV (ILCE-7M4), **S-Log3 / S-Gamut3.Cine**, XAVC S 3840×2160 **50p**, 10bit 4:2:2, ~200 Mb/s (≈ 470 MB na 17 s), long GOP (klíčový snímek zhruba každých 20 snímků, proto `rozdel.rb` řeže po celých GOP), timecode 25 fps.
 - Jazyk záběrů je často **slovenština**. Před přepisem ověř jazyk z prvního klipu a nastav `language` knihovny (`sk` nebo `cs`). Model WhisperX: `turbo`.
 - Záběry leží na externím SSD (název v Tento počítač). Disk nepřejmenovávat: cesty v knihovnách na něj odkazují.
 - Záběry **nikdy nekopíruj ani nepřekódovávej**, jen se na ně odkazuj. Kontaktní archy a náhledy jsou malé JPG.

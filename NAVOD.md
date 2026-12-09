@@ -68,7 +68,7 @@ _P7 je název Tomášova SSD. Na jiném počítači si všude dosaďte název sv
 **Kopírování z karet na P7**
 - Kopírujte vždy celou kartu do vlastní složky podle dne a kamery, např. `P7/Rozhovory/Den1_A/`, `P7/Rozhovory/Den1_B/`.
 - P7 **nepřejmenovávejte**. Knihovna si pamatuje cesty `/Volumes/P7/…`.
-- Do 1 TB se vejde zhruba 10 hodin záběrů z A7 IV (XAVC S-I 4K 50p).
+- Do 1 TB se vejde zhruba 10 hodin záběrů z A7 IV (XAVC S 4K 50p).
 - Před odpojením P7 vždy vysuňte (Eject).
 
 **Kontrola před nahráním (dělá Claude sám)**
