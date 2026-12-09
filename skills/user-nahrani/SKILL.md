@@ -10,7 +10,7 @@ Záběry zůstávají na SSD. Nic nekopíruj ani nepřekódovávej (Mac má mál
 ## 1. Najdi záběry
 
 - Výchozí disk je SSD ze sekce „Tento počítač“ v `CLAUDE.local.md` (u Tomáše `/Volumes/P7`). Když není v `/Volumes`, řekni uživateli, ať ho připojí, a počkej.
-- Zeptej se, ve které složce záběry jsou, pokud to nezaznělo. Doporučená struktura je složka na každý den a kameru, a v ní celá kopie karty: `/Volumes/<SSD>/<projekt>/<den>_<kamera>/PRIVATE/M4ROOT/CLIP/C####.MP4`.
+- Složku se záběry ber od uživatele. Když ji neřekl, nabídni „Složku se záběry“ z „Tento počítač“, nebo ho nech vybrat v okně: `osascript -e 'POSIX path of (choose folder with prompt "Vyber složku se záběry")'`. Doporučená struktura je složka na každý den a kameru, a v ní celá kopie karty: `/Volumes/<SSD>/<projekt>/<den>_<kamera>/PRIVATE/M4ROOT/CLIP/C####.MP4`.
 
 ## 2. Knihovna musí existovat dřív než kontrola
 

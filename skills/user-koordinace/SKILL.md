@@ -54,8 +54,8 @@ zsh -c "$K cekej <projekt> <já>"                       # skončí, až přijde 
 2. **Nahrání** (`user-nahrani`), knihovna `<projekt>-<den>`. Po vzorku pošli `VZOREK: jazyk sk, kvalita OK`. Celé zpracování pusť přes `nocni.rb` na pozadí. Po dokončení pošli `ZPRACOVÁNO: <řádek stavu z nocni.rb>`.
 3. **Třídění** (`user-otazky`): otázky ber jen ze společného `otazky.yaml`, čísla a témata neměň. Nová otázka nebo téma: pošli `OTÁZKA` koordinátorovi a počkej. Storyboard schvaluje tvůj vlastní uživatel. Pak pošli třeba `TŘÍDĚNÍ: Q01 3k/1m · Q02 0k/2m · Q03 2k/0m; sporné: C0042 Q02/Q03`.
 4. **Stavba:** `build_cuts.rb` a `check_cut.rb`. Při `STAV: CHYBY` oprav. Při OK nebo VAROVÁNÍ:
-   - vyřízni klipy na svůj SSD se jménem dne: `zsh -c 'ruby skills/user-otazky/rozdel.rb --out "/Volumes/<SSD>/<projekt> klipy" "Den <N>=<složka střihu>"'`,
-   - předej: `zsh -c "$K predej <projekt> <den> <složka střihu>"`. Zkopíruje sekvence (YAML, XML) a report do repa, pushne je a pošle `PŘEDÁNO`. Hned potom pošli `KLIPY: <počet> v /Volumes/<SSD>/<projekt> klipy`.
+   - vyřízni klipy se jménem dne: `zsh -c 'ruby skills/user-otazky/rozdel.rb --out "<Export klipů>/<projekt> klipy" "Den <N>=<složka střihu>"'`,
+   - předej: `zsh -c "$K predej <projekt> <den> <složka střihu>"`. Zkopíruje sekvence (YAML, XML) a report do repa, pushne je a pošle `PŘEDÁNO`. Hned potom pošli `KLIPY: <počet> v <Export klipů>/<projekt> klipy`.
 5. `cekej` na `HOTOVO` nebo na dotazy.
 
 ## Poznámky

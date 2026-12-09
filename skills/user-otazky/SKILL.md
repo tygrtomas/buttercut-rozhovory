@@ -22,7 +22,7 @@ Mluv česky a jako střihač. Knihovnu jmenuj bez pomlček („Test Rozhovor“)
 
 ## 1. Knihovna a připravenost
 
-1. Vyber knihovnu (`ruby lib/buttercut/library.rb recent 5`, když není jasné jakou).
+1. Vyber knihovnu (`ruby lib/buttercut/library.rb recent 5`, když není jasné jakou). Když záběry ještě v žádné knihovně nejsou, nejdřív skill `user-nahrani` („Složka se záběry“ z „Tento počítač“), pak pokračuj tady.
 2. `ruby lib/buttercut/library.rb <lib> ready`. Pokud vrátí nenulu, nejdřív spusť skill `process-library`.
    - Jazyk: záběry jsou často **slovensky**. Před přepisem ověř jazyk z prvního klipu a nastav `language` (`sk` / `cs`). Pro sk i cs používej model `turbo`.
 
@@ -81,9 +81,9 @@ Skript projde všechno strojově: useknutá slova, krátké a dlouhé úseky, us
 
 ## 7. Výstupy
 
-1. **Klipy** na SSD se záběry, nikdy na Mac (disk najdeš v „Tento počítač“):
+1. **Klipy** do „Export klipů“ z „Tento počítač“, nikdy na disk Macu. Když tam není, nech uživatele vybrat složku: `osascript -e 'POSIX path of (choose folder with prompt "Kam exportovat klipy?")'` a ulož ji tam.
    ```bash
-   zsh -c 'ruby skills/user-otazky/rozdel.rb --out "/Volumes/<SSD>/<lib> klipy" <složka střihu>'
+   zsh -c 'ruby skills/user-otazky/rozdel.rb --out "<Export klipů>/<lib> klipy" <složka střihu>'
    ```
    Vznikne `01 Intro/`, `02 Otázky/Q01 – <téma>/` (soubory `Q01 Odpovědi – 01 C4805 od 0m09s.mov` a `Q01 Možná – …`) a `03 Outro/`. Bez překódování, takže je to rychlé (sekundy až minuty). Klip má na začátku a konci pár desetin sekundy navíc (kamera ukládá skupiny snímků). Hrubý střih se nevyřezává, jen opakuje ostatní. Při `chybí záběry` je odpojený SSD. Při nedostatku místa nabídni jiný disk. Projekt ve více dnech: místo složky zadej `"Den 1=<složka>"`, jméno dne se přidá do názvů souborů.
 2. **XML:** `ruby lib/buttercut/library.rb <lib> export_copy`. Při `status: copy` zkopíruj `<lib>_otazky.xml` do `folder`. Otevři ho jen tehdy, když je ve „Tento počítač“ uvedená střižna a v `libraries/settings.yaml` je `open_in_editor_after_export: true` (`open -a "<název aplikace>" "<xml>"`).
