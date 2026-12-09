@@ -1,11 +1,14 @@
 ---
 name: user-otazky
-description: Protřídí rozhovorové klipy do struktury Intro → Otázky (v každé jen její odpovědi) → Outro („have AI nice day“) a pošle je do Premiere jako biny se sekvencemi. Použij, když uživatel chce „protřídit klipy“, „cullit“, „roztřídit podle otázek“, „připravit do Premiere“, „udělat hrubý střih rozhovoru“ nebo zmíní intro/otázky/outro.
+description: Protřídí rozhovorové klipy do struktury Intro → Otázky (v každé jen její odpovědi) → Outro („have AI nice day“). Výstup: roztříděné klipy ve složkách podle otázek (bez střižny, bez barev) a XML s biny pro Premiere/Resolve. Použij, když uživatel chce „protřídit klipy“, „cullit“, „roztřídit podle otázek“, „vyčistit a roztřídit“, „klipy bez Premiere“, „připravit do Premiere“, „udělat hrubý střih rozhovoru“ nebo zmíní intro/otázky/outro.
 ---
 
-# Skill: Otázky — culling rozhovoru do Premiere
+# Skill: Otázky — culling rozhovoru
 
-Výsledek: jeden XML soubor. Po importu do Premiere obsahuje:
+Výsledek má dvě podoby, obě vzniknou vždy:
+
+1. **Roztříděné klipy** (hlavní výstup, funguje bez střižny): každá odpověď jako samostatný MOV v originální kvalitě (S-Log3, bez LUTu), ve složkách podle otázek. Barvy a střih dělá člověk až potom na vybraných klipech.
+2. **XML** pro střižnu (Premiere, Resolve). Po importu obsahuje:
 
 ```
 00 Hrubý střih          ← sekvence: intro + všechny „keep“ odpovědi + outro
@@ -76,13 +79,17 @@ ruby skills/user-otazky/check_cut.rb <dir>
 
 Skript projde všechno strojově: useknutá slova, krátké a dlouhé úseky, useknuté věty, stejný záběr ve dvou otázkách, otázky bez odpovědi, outro, XML a dostupnost záběrů. Vypíše `STAV` a seznam. Agenta `user-kontrolor` pouštěj jen tehdy, když uživatel chce hlubší kontrolu obsahu. Opravy dělej v `otazky.yaml` a znovu spusť `build_cuts.rb`. Nikdy neupravuj XML ručně.
 
-## 7. Předání do Premiere
+## 7. Výstupy
 
-1. `ruby lib/buttercut/library.rb <lib> export_copy`. Při `status: copy` zkopíruj `<lib>_otazky.xml` do `folder`.
-2. Pokud je v `libraries/settings.yaml` `open_in_editor_after_export: true`, otevři XML v editoru ze sekce „Tento počítač“ v `CLAUDE.local.md` (`open -a "<název aplikace>" "<xml>"`).
-3. Uživateli řekni: soubor, počet otázek a sekvencí, celkovou délku hrubého střihu a co zůstalo jako „možná“. Cestu k YAML neuváděj.
+1. **Klipy** na SSD se záběry, nikdy na Mac (disk najdeš v „Tento počítač“):
+   ```bash
+   zsh -c 'ruby skills/user-otazky/rozdel.rb --out "/Volumes/<SSD>/<lib> klipy" <složka střihu>'
+   ```
+   Vznikne `01 Intro/`, `02 Otázky/Q01 – <téma>/` (soubory `Q01 Odpovědi – 01 C4805 od 0m09s.mov` a `Q01 Možná – …`) a `03 Outro/`. Bez překódování, takže je to rychlé (sekundy až minuty). Klip má na začátku a konci pár desetin sekundy navíc (kamera ukládá skupiny snímků). Hrubý střih se nevyřezává, jen opakuje ostatní. Při `chybí záběry` je odpojený SSD. Při nedostatku místa nabídni jiný disk. Projekt ve více dnech: místo složky zadej `"Den 1=<složka>"`, jméno dne se přidá do názvů souborů.
+2. **XML:** `ruby lib/buttercut/library.rb <lib> export_copy`. Při `status: copy` zkopíruj `<lib>_otazky.xml` do `folder`. Otevři ho jen tehdy, když je ve „Tento počítač“ uvedená střižna a v `libraries/settings.yaml` je `open_in_editor_after_export: true` (`open -a "<název aplikace>" "<xml>"`).
+3. Uživateli řekni: kde jsou klipy, kolik jich je v keep a v možná po otázkách, celkovou délku. Cestu k YAML neuváděj.
 
-Postup importu v Premiere: **File → Import** → vyber XML. Vznikne bin se jménem souboru a uvnitř složky 00–03.
+Import XML v Premiere: **File → Import** → vyber XML. Vznikne bin se jménem souboru a uvnitř složky 00–03.
 
 ## Barvy
 

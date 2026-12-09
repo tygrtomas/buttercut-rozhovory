@@ -1,6 +1,16 @@
 # Claude Video Editor: návod
 
-Claude tu za vás protřídí rozhovorové klipy a pošle je do Premiere Pro jako hotové biny se sekvencemi:
+Claude tu za vás vyčistí a protřídí rozhovorové klipy. Výsledek jsou **klipy ve složkách podle otázek** na SSD, v původní kvalitě a bez barev (S-Log3). Střižna k tomu není potřeba. Z nich pak vyberete použitelné a teprve ty upravujete:
+
+```
+01 Intro/       Intro – 01 C4801 od 0m03s.mov …
+02 Otázky/Q01 – <téma>/   Q01 Odpovědi – 01 C4805 od 0m09s.mov …   (+ Q01 Možná – …)
+03 Outro/       Outro – 01 C4890 od 2m10s.mov
+```
+
+Klip začíná a končí o pár desetin sekundy dřív a později než odpověď (kamera ukládá snímky po skupinách). Klipy se nepřekódovávají, takže jsou hotové za pár minut.
+
+Kdo má Premiere Pro nebo DaVinci Resolve, dostane navíc XML s biny a sekvencemi:
 
 ```
 00 Hrubý střih        ← intro + všechny dobré odpovědi + outro, za sebou
@@ -37,7 +47,7 @@ Claude záběry nekopíruje, jen si je zaeviduje. Nejdřív je zkontroluje (viz 
 > 2. Co vás na Copilotu překvapilo?
 > 3. Co byste doporučili kolegům?
 
-Claude ukáže přehled: co jde do intra, které odpovědi patří ke které otázce (dobrá / možná / vyhodit) a proč. Teprve po vašem „ok“ vyrobí XML pro Premiere a otevře ho.
+Claude ukáže přehled: co jde do intra, které odpovědi patří ke které otázce (dobrá / možná / vyhodit) a proč. Teprve po vašem „ok“ vyřízne klipy do složek na SSD (a vyrobí XML pro střižnu, když ji máte).
 
 **Barvy:**
 > Udělej color grading pro knihovnu Rozhovory Prosinec.

@@ -7,7 +7,7 @@ Sdílí je všichni, kdo mají repo `rozhovory/`. Načítají se z `CLAUDE.local
 - Uživatel je střihač. Mluv s ním **česky** a slovníkem střihu (klip, záběr, sekvence, bin, hrubý střih, odpověď, look). Žádný programátorský žargon.
 - Hlavní účel je **culling** spousty rozhovorových klipů ve struktuře:
   **Intro → Otázky (v každé jen její odpovědi) → Outro „have AI nice day“.**
-- Střižnu a její přesný název najdeš v `CLAUDE.local.md` (Tento počítač).
+- Střižna je volitelná. Jestli nějaká je a jak přesně se jmenuje, najdeš v `CLAUDE.local.md` (Tento počítač).
 
 ## Který skill kdy
 
@@ -49,10 +49,10 @@ Sdílí je všichni, kdo mají repo `rozhovory/`. Načítají se z `CLAUDE.local
 - Do repa nikdy nepatří `libraries/` (přepisy, archy), záběry ani `CLAUDE.local.md`. Výjimka: předávka hotového střihu přes `koordinace.rb predej` (jen YAML, XML a report).
 - Testy: `bundle exec rspec skills/user-otazky/ skills/user-nahrani/ skills/user-koordinace/`, `python3 -m unittest discover -s skills/user-color -p 'test_*.py'`.
 
-## Exporty
+## Výstupy
 
-- XML se kopírují do `export_location` z `libraries/settings.yaml`.
-- Po exportu otevři XML ve střižně (`open_in_editor_after_export: true`).
+- Hlavní výstup jsou **roztříděné klipy** z `skills/user-otazky/rozdel.rb`: MOV v originální kvalitě (S-Log3, bez LUTu), ve složkách podle otázek, na SSD se záběry. Postup je: vyčistit a roztřídit → lidé vyberou použitelné klipy → teprve pak barvy a střih.
+- XML pro střižnu vzniká vždy taky. Kopíruje se do `export_location` z `libraries/settings.yaml`. Ve střižně se otevře jen tehdy, když je v „Tento počítač“ uvedená.
 
 ## Později (zatím nedělat bez pokynu)
 
