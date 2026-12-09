@@ -1,0 +1,7 @@
+# Společný seznam otázek projektu. Platí pro všechny dny.
+# Čísla a témata se po startu nemění: podle nich se spojují dny do jednoho binu.
+# Mění ho jen koordinátor (pak pošle všem ZMĚNA OTÁZEK).
+otazky:
+  - cislo: 1
+    tema: "Krátký název tématu"
+    text: "Plné znění otázky."
