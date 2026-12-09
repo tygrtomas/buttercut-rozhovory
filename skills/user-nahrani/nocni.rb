@@ -7,6 +7,7 @@
 #   ruby skills/user-nahrani/nocni.rb <lib> --stav        jeden řádek stavu
 # Konec ohlásí notifikací macOS. Exit 0 = vše hotovo, 1 = něco chybí (viz stav).
 
+Encoding.default_external = Encoding::UTF_8 # shells without LANG read files as ASCII
 require 'json'
 require 'fileutils'
 require 'rbconfig'

@@ -11,6 +11,7 @@
 #
 # Left of "=" is the bin path; "/" nests bins and the last part names the
 # sequence. No "/" means the sequence lands at the top level. Order is kept.
+Encoding.default_external = Encoding::UTF_8 # shells without LANG read files as ASCII
 require 'nokogiri'
 require 'optparse'
 

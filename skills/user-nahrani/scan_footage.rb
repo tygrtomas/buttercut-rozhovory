@@ -16,6 +16,7 @@
 # Exit: 0 = v pořádku (seznam zapsán), 2 = stejná jména bez --odkazy (seznam
 # nezapsán), 1 = chyba.
 
+Encoding.default_external = Encoding::UTF_8 # shells without LANG read files as ASCII
 require 'find'
 require 'fileutils'
 require 'json'

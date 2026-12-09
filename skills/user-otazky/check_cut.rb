@@ -5,6 +5,7 @@
 #   ruby skills/user-otazky/check_cut.rb libraries/<lib>/cuts/otazky_<čas>
 # Vypíše STAV a seznam [CHYBA]/[VAROVÁNÍ]/[INFO]. Exit 1 = aspoň jedna chyba.
 
+Encoding.default_external = Encoding::UTF_8 # shells without LANG read files as ASCII
 require 'open3'
 require 'yaml'
 require_relative 'build_cuts'

@@ -2,6 +2,7 @@
 # QA for a merged Premiere XML: unique ids (file stubs excepted), linkclipref
 # targets present per sequence. Exit 0 = OK, 1 = problems (listed on stdout).
 #   ruby skills/user-otazky/check_xml.rb libraries/<lib>/cuts/otazky_<ts>/<lib>_otazky.xml
+Encoding.default_external = Encoding::UTF_8 # shells without LANG read files as ASCII
 require 'nokogiri'
 
 doc = Nokogiri::XML(File.read(ARGV.fetch(0))) { |c| c.strict }

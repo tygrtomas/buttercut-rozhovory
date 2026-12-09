@@ -25,6 +25,8 @@ Mluv česky a jako střihač. Knihovnu jmenuj bez pomlček („Test Rozhovor“)
 
 ## 2. Seznam otázek
 
+**Projekt ve více dnech (`user-koordinace`):** otázky ber jen z `rozhovory/projekty/<projekt>/otazky.yaml`. Čísla a témata neměň, podle nich se dny spojují do jednoho binu. Zbytek tohoto kroku přeskoč.
+
 Zeptej se uživatele (AskUserQuestion nebo volný text), jestli má seznam otázek.
 - **Má ho:** použij jeho znění a pořadí.
 - **Nemá ho:** odvoď otázky ze shrnutí a přepisů (`rg` do `libraries/<lib>/transcripts/`, otázky tazatele bývají slyšet na začátku klipů). Návrh mu ukaž ke schválení. Otázky si nikdy nevymýšlej. Když otázka v záběru není, pojmenuj téma podle odpovědi a napiš to.
